@@ -1,0 +1,136 @@
+body {
+  background-color: #b4c5e4; /* setez culoarea de fundal a paginii */
+  font-family: Quicksand; /* aleg fontul principal pentru tot textul */
+}
+
+#layout {
+  display: flex; /* folosesc flex pentru a aseza coloanele pe orizontala */
+  justify-content: center; /* centrez continutul pe axa orizontala */
+  align-items: flex-start; /* aliniez elementele sus, nu pe centru vertical */
+  gap: 40px; /* spatiu intre coloana stanga si dreapta */
+  padding: 20px 0; /* spatiu sus/jos */
+}
+
+#leftColumn {
+  display: flex; /* activez flex in coloana stanga */
+  flex-direction: column; /* asez sectiunile una sub alta */
+  gap: 30px; /* spatiu intre sectiunile din coloana stanga */
+}
+
+#rightColumn {
+  display: flex; /* activez flex in coloana dreapta */
+  flex-direction: column; /* asez elementele vertical */
+}
+
+#toolBar {
+  display: flex; /* bara cu elemente aranjate pe orizontala */
+  background-color: #fbfff1; /* fundal deschis pentru contrast */
+  width: 1850px; /* latime fixa a barei */
+  margin: 15px auto 50px auto; /* centrez bara si dau spatiu sus/jos */
+  border-radius: 50px; /* colturi rotunjite */
+  justify-content: center; /* centrez continutul din toolbar */
+  box-shadow: 0px 0px 10px #6882b1; /* umbra pentru efect de card */
+  padding: 10px 0px; /* padding vertical */
+}
+
+.btn {
+  display: inline-block; /* pastrez butonul ca element inline dar cu dimensiuni */
+  border: solid 1px #b4c5e4; /* contur subtire in culoarea temei */
+  border-radius: 50px; /* buton rotunjit */
+  background-color: transparent; /* fundal transparent */
+  color: #3c3744; /* culoarea textului */
+  margin: 0px 10px 0px 10px; /* spatiu intre butoane */
+  padding: 8px 15px; /* marimea zonei clickable */
+  text-decoration: none; /* scot sublinierea daca e folosit ca link */
+}
+
+#lineChartSection,
+#bubbleChartSection {
+  background-color: #fbfff1; /* fundal de tip card pentru grafice */
+  height: 410px; /* inaltime fixa pentru sectiune */
+  width: 850px; /* latime fixa pentru sectiune */
+  margin: 0; /* elimin margini implicite */
+  border-radius: 35px; /* colturi rotunjite */
+  box-shadow: 0px 0px 10px #6882b1; /* umbra pentru separare de fundal */
+  padding: 20px 40px; /* spatiu interior pentru continut */
+  box-sizing: border-box; /* includ padding-ul in dimensiunile totale */
+  display: flex; /* layout flexibil pentru continut */
+  flex-direction: column; /* elementele sunt puse pe verticala */
+  align-items: center; /* centrez pe orizontala */
+  justify-content: center; /* centrez pe verticala */
+  gap: 16px; /* spatiu intre grafic si controale */
+}
+
+.chart-container {
+  width: 100%; /* containerul ocupa toata latimea sectiunii */
+  display: flex; /* folosesc flex ca sa centrez graficul */
+  justify-content: center; /* centrez svg/canvas in container */
+}
+
+.controls-row {
+  display: flex; /* asez controalele pe un singur rand */
+  gap: 40px; /* spatiu intre select-uri si butoane */
+  align-items: center; /* aliniez vertical elementele pe aceeasi linie */
+  justify-content: center; /* centrez randul de controale */
+}
+
+#tableSection {
+  text-align: center; /* centrez textul din zona tabelului */
+  background-color: #fbfff1; /* fundal de tip card pentru tabel */
+  height: 850px; /* inaltime fixa pentru sectiune */
+  width: 500px; /* latime fixa pentru sectiune */
+  margin: 0; /* elimin margini implicite */
+  border-radius: 35px; /* colturi rotunjite */
+  box-shadow: 0px 0px 10px #6882b1; /* umbra pentru efect de card */
+  padding: 20px; /* spatiu interior */
+  box-sizing: border-box; /* padding inclus in dimensiunea totala */
+  display: flex; /* flex pentru aranjare verticala */
+  flex-direction: column; /* elementele unul sub altul */
+  align-items: center; /* centrez pe orizontala */
+}
+
+#countrySelect,
+#indicatorSelect,
+#yearBubbleSelect,
+#yearTableSelect {
+  font-family: Quicksand; /* folosesc acelasi font si in controale */
+  background: transparent; /* fundal transparent */
+  border: solid 1px #b4c5e4; /* contur in culoarea temei */
+  border-radius: 20px; /* colturi rotunjite */
+  padding: 5px 15px; /* marime pentru select */
+}
+
+select {
+  appearance: none; /* ascund stilul default al browserului (sageata) */
+  background-color: #fbfff1; /* fundal uniform cu restul cardurilor */
+  cursor: pointer; /* afisez cursor de click */
+  width: 200px; /* latime constanta pentru select-uri */
+}
+
+select option {
+  background-color: #fbfff1; /* pastrez fundalul optiunilor consistent */
+}
+
+#tooltip {
+  position: absolute; /* pozitionez tooltip-ul peste continut */
+  display: none; /* il ascund pana cand e nevoie */
+  pointer-events: none; /* nu blocheaza hover/click pe elemente */
+  background: #fff; /* fundal alb */
+  border: 1px solid #ccc; /* contur discret */
+  padding: 4px 8px; /* spatiu interior */
+  font-size: 12px; /* text mai mic pentru informatii */
+  border-radius: 4px; /* colturi usor rotunjite */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* umbra fina pentru vizibilitate */
+}
+
+#dataTable {
+  width: 90%; /* tabelul ocupa aproape tot cardul */
+  margin: 0 auto; /* il centrez orizontal */
+  font-size: 12px; /* text compact ca sa incapa multe randuri */
+  border-collapse: collapse; /* lipesc bordurile pentru aspect curat */
+}
+
+#dataTable th,
+#dataTable td {
+  padding: 2px 6px; /* spatiu mic in celule pentru densitate buna */
+}

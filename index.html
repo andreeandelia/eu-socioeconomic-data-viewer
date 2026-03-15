@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- optimizez incarcarea fonturilor prin preconectare la domeniul google fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- optimizez incarcarea resurselor statice pentru fonturi (cu setare crossorigin) -->
+    <!-- import trei familii de fonturi din google fonts pentru aspectul vizual al paginii -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Happy+Monkey&family=Orbitron:wght@400..900&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- leg fisierul css extern care contine stilurile paginii -->
+    <script src="script.js"></script>
+    <!-- includ fisierul javascript extern care contine logica pentru grafice si tabel -->
+    <title>Data Viewer</title> <!-- titlul paginii afisat in tab-ul browserului -->
+</head>
+
+<body>
+    <div id="layout"> <!-- container principal pentru impartirea paginii in doua coloane -->
+        <div id="leftColumn"> <!-- coloana din stanga: graficele si controalele lor -->
+            <div id="lineChartSection"> <!-- sectiunea dedicata graficului de tip linie -->
+                <div class="chart-container"> <!-- container pentru zona de desenare a graficului si tooltip -->
+                    <svg id="lineChart" style="width: 750px; height:350px;"></svg>
+                    <!-- element svg in care se va desena graficul de tip linie -->
+                    <div id="tooltip"></div> <!-- zona pentru afisarea informatiilor la hover (tooltip) -->
+                </div>
+                <div class="controls-row"> <!-- rand de controale pentru selectarea tarii si a indicatorului -->
+                    <label>Alegeti o tara:
+                        <select id="countrySelect"></select>
+                        <!-- lista derulanta populata din javascript cu tarile disponibile -->
+                    </label>
+                    <label>Alegeti un indicator:
+                        <select id="indicatorSelect"> <!-- lista derulanta pentru indicatorul afisat in grafic -->
+                            <option value="gdp">PIB pe cap de locuitor</option> <!-- optiune pentru pib -->
+                            <option value="life">Speranta de viata</option> <!-- optiune pentru speranta de viata -->
+                            <option value="pop">Populatia</option> <!-- optiune pentru populatie -->
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div id="bubbleChartSection"> <!-- sectiunea dedicata graficului bubble desenat pe canvas -->
+                <div class="chart-container"> <!-- container pentru canvas-ul de desenare -->
+                    <canvas id="bubbleCanvas" width="750px" height="350px"></canvas>
+                    <!-- element canvas pe care se va desena graficul bubble -->
+                </div>
+                <div class="controls-row"> <!-- controale pentru anul graficului bubble si animatie -->
+                    <label>Alegeti un an:
+                        <select id="yearBubbleSelect"></select>
+                        <!-- lista derulanta populata cu anii disponibili pentru bubble chart -->
+                    </label>
+                    <button id="playBubble" class="btn" style="cursor: pointer;">Play</button>
+                    <!-- buton pentru pornirea animatiei (trecerea automata prin ani) -->
+                    <button id="stopBubble" class="btn" style="cursor: pointer;">Stop</button>
+                    <!-- buton pentru oprirea animatiei -->
+                </div>
+            </div>
+        </div>
+        <div id="rightColumn"> <!-- coloana din dreapta: tabelul cu date -->
+            <div id="tableSection"> <!-- sectiunea in care este afisat tabelul si controlul de an -->
+                <div style="margin-bottom: 5px;"> <!-- zona pentru selectia anului tabelului -->
+                    <label>Alegeti un an:
+                        <select id="yearTableSelect"></select>
+                        <!-- lista derulanta populata cu anii disponibili pentru tabel -->
+                    </label>
+                </div>
+                <table id="dataTable" border="1" cellspacing="0" cellpadding="4" style="margin-top: 100px;">
+                    <!-- tabelul in care se vor afisa valorile pe tara pentru anul ales -->
+                    <thead> <!-- capul tabelului (numele coloanelor) -->
+                        <tr> <!-- randul de antet -->
+                            <th>Tara</th> <!-- coloana pentru numele tarii -->
+                            <th>PIB/capita</th> <!-- coloana pentru pib pe cap de locuitor -->
+                            <th>Speranta de viata</th> <!-- coloana pentru speranta de viata -->
+                            <th>Populatie</th> <!-- coloana pentru populatie -->
+                        </tr>
+                    </thead>
+                    <tbody></tbody> <!-- corpul tabelului va fi completat din javascript cu randuri dinamice -->
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
